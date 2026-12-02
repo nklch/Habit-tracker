@@ -9,7 +9,11 @@ export function FormAddHabit({ onAddHabit }) {
 
     if (!name.trim()) return;
 
-    const newHabit = { id: crypto.randomUUID(), name, streak: 0 };
+    const newHabit = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      completedDates: [],
+    };
     onAddHabit(newHabit);
     setName("");
   }

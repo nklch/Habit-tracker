@@ -1,8 +1,15 @@
-export function Day({ children }) {
+export function Day({ label, isDone, isToday, isFuture, onToggle }) {
   return (
     <div className="day">
-      <div className="cell done today">✔</div>
-      <p>{children}</p>
+      <button
+        className={`cell ${isDone ? "done" : ""} ${isToday ? "today" : ""}`}
+        disabled={isFuture}
+        onClick={onToggle}
+        aria-label={`${label}: ${isDone ? "done" : "not done"}`}
+      >
+        {isDone && "✔"}
+      </button>
+      <p>{label}</p>
     </div>
   );
 }

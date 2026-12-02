@@ -1,17 +1,34 @@
 import { Button } from "./Button";
 import { Logo } from "./Logo";
 
-export default function TopPanel({ onShowAddForm, showFormAdd }) {
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "done", label: "Completed today" },
+  { id: "notDone", label: "Not completed" },
+];
+
+export default function TopPanel({
+  onShowAddFormHabit,
+  showFormAddHabit,
+  filter,
+  onFilterChange,
+}) {
   return (
     <div className="top">
       <Logo>Habit Tracker</Logo>
 
       <div className="filters">
-        <Button className="ghost">All</Button>
-        <Button className="ghost">Completed today</Button>
-        <Button className="ghost">Not completed</Button>
-        <Button onClick={onShowAddForm}>
-          {showFormAdd ? "Close" : "Add habit"}
+        {FILTERS.map((f) => (
+          <Button
+            key={f.id}
+            className={`ghost ${filter === f.id ? "on" : ""}`}
+            onClick={() => onFilterChange(f.id)}
+          >
+            {f.label}
+          </Button>
+        ))}
+        <Button onClick={onShowAddFormHabit}>
+          {showFormAddHabit ? "Close" : "Add habit"}
         </Button>
       </div>
     </div>
